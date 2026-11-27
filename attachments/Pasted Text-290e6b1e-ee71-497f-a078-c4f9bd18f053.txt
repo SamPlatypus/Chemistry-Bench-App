@@ -1,0 +1,38 @@
+You are building the first standalone Chemistry Bench module for Android. This is a pure offline scientific instrument. No network calls after install. Modular from day one so it can later be consumed by a larger MATERIA app.
+
+Scope for this pass:
+- Interactive periodic table (tap any element)
+- Rich element record: atomic number, mass, electron configuration, common oxidation states, electronegativity, ionization energies, atomic/ionic radii, density, melting/boiling points, discovery data, short plain-language note
+- Isotope list with half-lives and abundance (stable/common only)
+- Spectroscopic data: major emission/absorption lines (visible + selected UV) and common flame-test colors
+- Reaction workspace:
+  - Equation balancer (matrix method preferred, oxidation-number method as fallback)
+  - Stoichiometry calculator (mass ↔ moles ↔ particles, limiting reagent, percent yield)
+  - Simple equilibrium tools (Ka/Kb, pH of weak acids/bases, Ksp, basic redox potential comparison)
+- Local 3D molecular viewer for a curated starter set of \~25 common molecules and ions
+- Side-by-side comparison of two elements or two compounds
+- “Explain” panel on every calculation: the actual equation, the assumptions, typical real-world values, and a one-sentence “why this matters”
+
+Technical requirements:
+- Single-activity or single-nav-graph chemistry module with its own package
+- Data layer completely isolated: ElementRepository, MoleculeRepository, ReactionSolver
+- Jetpack Compose UI; periodic table and molecule viewer as self-contained composables
+- All data embedded locally (SQLite or compressed JSON + Room). Zero network calls after install
+- Hard-code physical constants and significant-figure rules so the app never invents precision
+- Solvers must include unit tests against standard textbook examples
+- No permissions required
+
+Data requirements (strict):
+Embed accurate, real values (NIST / IUPAC recommended / CRC-derived tables that are freely redistributable) for a starter set of the first 20 elements (H–Ca) plus a curated set of \~25 high-value molecules and ions. These values must be correct and production-quality, not approximate or placeholder. Structure ElementRepository and MoleculeRepository so additional elements and molecules can be added later by extending the local data source only — do not hard-code the UI or solvers to the starter set. Do not invent or include data for elements beyond the starter set in this pass.
+
+3D viewer requirement:
+Implement a lightweight custom OpenGL/ES ball-and-stick renderer (no external model files in this pass). Display bond lengths and angles. Architecture must allow swapping in or adding glTF/OBJ models later without touching the solvers or repositories.
+
+Architecture notes:
+- Keep the chemistry package cleanly separable so it can be exported as a library or dynamic feature module later
+- Prefer clear, well-commented Kotlin
+- Use established algorithms (matrix method or oxidation-number for balancing; quadratic/cubic or successive approximation for equilibria)
+
+Start by scaffolding the module structure, data models, repositories with the real starter data, and the periodic table + element detail flow. Then implement the reaction solvers with tests, then the OpenGL/ES ball-and-stick viewer. Prioritize correctness, real data, and offline purity over visual polish in this first pass.
+
+Data accuracy and significant figures are non-negotiable. When in doubt, under-specify rather than invent values.

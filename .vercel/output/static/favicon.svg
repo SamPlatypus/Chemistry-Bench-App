@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Chemistry Bench">
+  <rect width="32" height="32" rx="6" fill="#100f0c"/>
+  <rect x="5.5" y="4.5" width="21" height="21" rx="1.5" fill="none" stroke="#d4b483" stroke-width="1.5"/>
+  <path fill="none" stroke="#f4efe4" stroke-width="2.25" stroke-linecap="square" stroke-linejoin="miter" d="M11 8.5v13M21 8.5v13M11 15h10"/>
+  <path fill="none" stroke="#7ec8c3" stroke-width="1.75" stroke-linecap="round" d="M6 27.25h20"/>
+</svg>

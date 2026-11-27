@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Chemistry Bench",
+      "hasCanvas": false,
+      "bodyTextLen": 964,
+      "bodyTextHash": "dfceb825c52c8599598f27432d41d149711dba095a5c27678718e5ca1c7df008",
+      "bodyTextPrefix": "MATERIA · MODULE 01 Chemistry Bench H–Sn offline Records run fro",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Chemistry Bench",
+      "hasCanvas": false,
+      "bodyTextLen": 964,
+      "bodyTextHash": "dfceb825c52c8599598f27432d41d149711dba095a5c27678718e5ca1c7df008",
+      "bodyTextPrefix": "MATERIA · MODULE 01 Chemistry Bench H–Sn offline Records run fro",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

@@ -1,0 +1,1 @@
+import{d as e}from"./createLucideIcon-DGh7nqS1.js";import{t}from"./shell-DYLXNr-L.js";import{n}from"./periodic-table-CHqDxXjj.js";var r=e();function i(){return(0,r.jsx)(t,{children:(0,r.jsx)(n,{})})}export{i as component};

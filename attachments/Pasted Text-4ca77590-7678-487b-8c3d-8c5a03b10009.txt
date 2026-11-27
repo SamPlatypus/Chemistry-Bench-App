@@ -1,0 +1,18 @@
+You are continuing the Chemistry Bench offline web instrument. Pass One is already complete and working. Do not rewrite or break the existing H–Ca elements, the original \~25 molecules, the solvers, the Explain panels, the ball-and-stick viewer, or the comparison views.
+
+This pass expands content only.
+
+Element expansion:
+Add the next 30 elements (Sc through Sn, atomic numbers 21–50) using accurate, real NIST / IUPAC recommended / CIAAW values only. Include the same fields already present for H–Ca: atomic weight with uncertainty where available, electron configuration, common oxidation states, electronegativity, ionization energies, atomic/ionic radii, density, melting/boiling points, discovery data, plain-language note, major visible/UV lines, and flame-test color where meaningful. Isotope data only for stable or common isotopes, with abundances left as text when they vary. Do not invent values. Leave all elements beyond Sn as empty dashed seats exactly as the current unloaded seats are shown. The table, search, and detail views must handle the new elements without special-casing.
+
+Molecule expansion:
+Add 30 additional high-value molecules and ions (common organics, simple coordination compounds, additional common ions, and other frequently referenced species). Embed real geometry (bond lengths and angles) so the existing ball-and-stick viewer can display them immediately. The viewer must continue to consume only a geometry object; do not change its contract. Do not invent geometries.
+
+Rules that still apply:
+- Zero network calls. All new data embedded locally.
+- No placeholders and no invented numbers. If a value is not confidently known from standard sources, omit that field rather than approximate it.
+- Significant-figure discipline and source style must match the existing data (CIAAW conventional weights, lines rounded consistently, variable abundances as text).
+- Existing solvers, tests, Explain panels, and comparison logic must continue to work unchanged with the new data.
+- Architecture stays the same: repositories remain the only place data is added; UI and solvers stay data-driven.
+
+Deliver the expanded element set and the additional molecules fully integrated into the existing instrument. Prioritize data correctness over adding any new features.

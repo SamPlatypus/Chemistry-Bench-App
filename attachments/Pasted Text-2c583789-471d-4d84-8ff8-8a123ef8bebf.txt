@@ -1,0 +1,15 @@
+You are continuing the Chemistry Bench offline web instrument. Passes One through Three are already complete and working. Do not rewrite or break any existing elements (H–Rn), the existing molecules, the solvers, the Explain panels, the ball-and-stick viewer, or the comparison views.
+
+This pass expands the element set only and completes the periodic table.
+
+Element expansion:
+Add the final 32 elements (Fr through Og, atomic numbers 87–118) using accurate, real NIST / IUPAC recommended / CIAAW values only. Include the same fields already present for earlier elements: atomic weight with uncertainty where available, electron configuration, common oxidation states, electronegativity, ionization energies, atomic/ionic radii, density, melting/boiling points, discovery data, plain-language note, major visible/UV lines, and flame-test color where meaningful. Isotope data only for stable or common isotopes, with abundances left as text when they vary. Do not invent values. If a value is not confidently known from standard sources, omit that field rather than approximate it. There should be no empty seats remaining after this pass; every element from H to Og must have a real record. The table, search, and detail views must handle the new elements without special-casing.
+
+Rules that still apply:
+- Zero network calls. All new data embedded locally.
+- No placeholders and no invented numbers.
+- Significant-figure discipline and source style must match the existing data (CIAAW conventional values, lines rounded consistently, variable abundances as text). Elements with no standard atomic weight must cause any formula containing them to be refused rather than assigned a made-up mass.
+- Existing solvers, tests, Explain panels, comparison logic, and all previously loaded elements and molecules must continue to work unchanged.
+- Architecture stays the same: repositories remain the only place data is added; UI and solvers stay data-driven.
+
+Deliver the completed element set fully integrated into the existing instrument. Prioritize data correctness over adding any new features.
