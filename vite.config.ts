@@ -145,7 +145,16 @@ function authPopupPlugin(): Plugin {
 // `0.0.0.0:8080` is the live-preview contract — don't change host/port.
 // The dev server starts once `src/router.tsx` and `src/routes/` exist — see
 // AGENTS.md § "First scaffold".
+//
+// CAPACITOR=1 is the offline Android shell only. The Vercel/Nitro build is
+// unchanged. The client bundle still lands in dist/client (TanStack Start's
+// default: build.outDir "dist" + environment "client").
+const capacitorBuild = process.env.CAPACITOR === "1";
+
 export default defineConfig(({ command, isPreview }) => ({
+  // Relative asset URLs so the WebView can load JS/CSS from the bundled
+  // index.html without a server. Router basepath stays "/" (hash history).
+  base: capacitorBuild ? "./" : "/",
   server: {
     host: "0.0.0.0",
     port: 8080,
@@ -166,8 +175,21 @@ export default defineConfig(({ command, isPreview }) => ({
     // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
     grokPwaPlugin(),
     tailwindcss(),
-    tanstackStart(),
-    ...(command === "build" || isPreview
+    tanstackStart(
+      capacitorBuild
+        ? {
+            router: { basepath: "/" },
+            spa: {
+              enabled: true,
+              prerender: {
+                outputPath: "/index",
+                crawlLinks: false,
+              },
+            },
+          }
+        : undefined,
+    ),
+    ...(!capacitorBuild && (command === "build" || isPreview)
       ? [
           nitro({
             preset: "vercel",

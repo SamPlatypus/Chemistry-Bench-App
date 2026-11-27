@@ -3,3 +3,16 @@ node_modules/
 .github_repo
 .env
 .env.*
+
+# Android / Capacitor build output (keep the project sources)
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+*.apk
+*.aab
+.android-sdk/
+.jdk-extract/
+

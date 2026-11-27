@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Chemistry Bench</string>
+    <string name="title_activity_main">Chemistry Bench</string>
+    <string name="package_name">com.samplatypus.chemistrybench</string>
+    <string name="custom_url_scheme">com.samplatypus.chemistrybench</string>
+</resources>
